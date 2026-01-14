@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gönül Alma</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="top-bar">
+            <div class="progress-container">
+                <div class="dot active" data-step="1"></div>
+                <div class="dot" data-step="2"></div>
+                <div class="dot" data-step="3"></div>
+                <div class="dot" data-step="4"></div>
+                <div class="dot" data-step="5"></div>
+            </div>
+            <div class="score-badge">Telafi Puanı: <span id="score-display">0</span>/100</div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="scene-container">
+            <!-- Scene 1: Kaza Raporu -->
+            <section id="scene-1" class="scene active">
+                <div class="card">
+                    <h2>⚠️ Olay Raporu</h2>
+                    <div class="report-details">
+                        <p><strong>Olay:</strong> Görüldü Kazası</p>
+                        <p><strong>Sebep:</strong> Dalgınlık (Kasıt Yok!)</p>
+                        <p><strong>Zarar:</strong> <span class="target-name">Selin</span>'in kalbi (minik çatlak 💔)</p>
+                    </div>
+                </div>
+                <button id="btn-approve-report" class="btn-primary">Raporu Onayla</button>
+                <div id="stamp" class="hidden">ONAYLANDI</div>
+            </section>
+
+            <!-- Scene 2: Kasıt Testi -->
+            <section id="scene-2" class="scene hidden">
+                <div class="card">
+                    <h2>🧪 Kasıt Testi (Bilimsel)</h2>
+                    <p>Lütfen kasıt oranını belirle:</p>
+                    
+                    <div class="slider-container">
+                        <label for="intent-slider">Kasıt oranı: <span id="intent-value">%0</span></label>
+                        <input type="range" id="intent-slider" min="0" max="100" value="0">
+                    </div>
+                    <p id="intent-msg" class="info-msg">✅ Sonuç: Kasıt bulunamadı (0%)</p>
+                </div>
+                <button id="btn-scene-2-continue" class="btn-primary hidden">Devam</button>
+            </section>
+
+            <!-- Scene 3: Özür Cümlesi -->
+            <section id="scene-3" class="scene hidden">
+                <div class="card">
+                    <h2>🧩 Cümleyi Tamamla</h2>
+                    <p class="sentence-puzzle">
+                        "<span class="target-name">Selin</span>, seni çok <span class="blank" id="blank-1">___</span> ve <span class="blank" id="blank-2">___</span> barışalım."
+                    </p>
+                    <div class="chips-container" id="word-chips">
+                        <button class="chip" data-word="seviyorum">seviyorum</button>
+                        <button class="chip" data-word="lütfen">lütfen</button>
+                        <button class="chip" data-word="bence">bence</button>
+                        <button class="chip" data-word="sonra">sonra</button>
+                        <button class="chip" data-word="asla">asla</button>
+                    </div>
+                </div>
+                <p id="puzzle-feedback" class="feedback-msg"></p>
+            </section>
+
+            <!-- Scene 4: Telafi Menüsü -->
+            <section id="scene-4" class="scene hidden">
+                <div class="card">
+                    <h2>💌 Telafi Seç</h2>
+                    <p>Birini seçmelisin:</p>
+                    <div class="menu-options" id="compensation-menu">
+                        <div class="menu-item" data-id="coffee">
+                            <span class="icon">☕</span>
+                            <span class="text">Kahve + Sarılma</span>
+                        </div>
+                        <div class="menu-item" data-id="sweet">
+                            <span class="icon">🍰</span>
+                            <span class="text">Tatlı + Uzun yürüyüş</span>
+                        </div>
+                        <div class="menu-item" data-id="movie">
+                            <span class="icon">🎬</span>
+                            <span class="text">Film gecesi + telefon kapalı</span>
+                        </div>
+                    </div>
+                    
+                    <div id="note-area" class="input-area hidden">
+                        <textarea id="compensation-note" placeholder="İstersen minicik bir not..."></textarea>
+                    </div>
+                </div>
+                <button id="btn-scene-4-continue" class="btn-primary" disabled>Seçtim, devam</button>
+            </section>
+
+            <!-- Scene 5: Final -->
+            <section id="scene-5" class="scene hidden">
+                <div id="pre-peace" class="center-content">
+                    <button id="btn-peace" class="btn-heart">
+                        Barışalım mı? 🥺
+                    </button>
+                </div>
+
+                <div id="final-card" class="card hidden">
+                    <h2 class="success-header">✅ Telafi Planı</h2>
+                    <div class="final-details">
+                        <p><strong>Seçim:</strong> <span id="final-choice">-</span></p>
+                        <p id="final-note" class="note-text"></p>
+                        <hr>
+                        <p class="final-message">
+                            "<span class="target-name">Selin</span>, seni çok seviyorum. Lütfen barışalım. Olsun; ben telafi ederim."
+                        </p>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="btn-accept" class="btn-primary">🤍 Tamam</button>
+                        <button id="btn-naz" class="btn-secondary">😶 Biraz naz yapacağım</button>
+                    </div>
+                </div>
+                
+                <div id="thank-you-screen" class="hidden overlay-screen">
+                    <h1>Seni Seviyorum! ❤️</h1>
+                    <p>Teşekkür ederim :)</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/confetti.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
